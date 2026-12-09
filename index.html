@@ -4,194 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extensión del criterio de Bonello</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-:root{
-  --crema:#FDF8F3;           --crema-hondo:#F5EBE0;
-  --terracota:#B85C50;       --salvia:#9BB08F;
-  --madera:#8B6F47;          --madera-clara:#A67B5B;
-  --tinta:#2C2416;
-  --filete:#E8DCCD;          --filete-suave:#F0E6DA;
-  --terracota-08:rgba(184,92,80,.08);
-  --sombra:0 18px 40px -30px rgba(44,36,22,.35);
-  --letra:"DM Sans",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
+/* estilos - interfaz simple, lite */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5ebe0;
+  color: #2c2416;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--crema)}
-body{font-family:var(--letra);color:var(--tinta);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.pagina{max-width:1220px;margin:0 auto;padding:46px 24px 60px}
-.cabecera{margin-bottom:26px;padding-bottom:18px;border-bottom:2px solid var(--terracota)}
-.antetitulo{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--madera);margin:0 0 8px}
-.titular{font-size:28px;font-weight:700;line-height:1.25;color:var(--tinta);margin:0;letter-spacing:-.3px}
-.titular__aclaracion{font-weight:400;color:var(--madera)}
-.autor{font-size:15px;font-weight:500;color:var(--terracota);margin:10px 0 0}
-.sala{background:#FFFDFA;border:1px solid var(--filete);border-radius:16px;box-shadow:var(--sombra);padding:28px}
-.fila-superior{display:grid;grid-template-columns:290px 1fr;gap:24px;align-items:start;margin-bottom:28px}
-.fila-superior > div,.bloque-tabla{min-width:0}
-.sala__tipo{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--terracota);margin:0 0 12px}
-.medidas{background:var(--crema-hondo);border:1px solid var(--filete);border-radius:12px;overflow:hidden}
-.medida{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--filete)}
-.medida:last-child{border-bottom:0}
-.medida__rotulo{flex:0 0 112px;line-height:1.3;font-size:14.5px;font-weight:600;color:var(--tinta)}
-.medida__campo{flex:1;display:flex;align-items:baseline;gap:6px;min-width:0}
-.medida__campo input{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--tinta);width:100%;min-width:0;text-align:right;border:1px solid var(--filete);background:#FFFDFA;border-radius:8px;padding:6px 9px;outline:none;transition:border-color .18s,box-shadow .18s}
-.medida__campo input:focus{border-color:var(--terracota);box-shadow:0 0 0 3px var(--terracota-08)}
-.medida__unidad{font-family:var(--mono);font-size:13px;color:var(--madera)}
-.medida--error input{border-color:var(--terracota);background:var(--terracota-08)}
-.tabla-envoltorio{overflow-x:auto;border:1px solid var(--filete);border-radius:12px;background:#FFFDFA}
-table.planilla{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
-table.planilla th,table.planilla td{padding:7px 5px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--filete-suave)}
-table.planilla tr:last-child th,table.planilla tr:last-child td{border-bottom:0}
-table.planilla th{background:var(--crema-hondo);color:var(--tinta);font-weight:600}
-table.planilla th.esquina{background:#FFFDFA;text-align:left;color:var(--madera-clara);font-weight:400;font-size:11.5px}
-table.planilla tr.temperaturas th{border-bottom:1px solid var(--filete)}
-table.planilla tbody th{text-align:right;border-right:1px solid var(--filete);padding-right:10px;padding-left:10px}
-table.planilla td{color:var(--tinta)}
-table.planilla tr.veredictos td{padding:9px 4px}
-.pastilla{display:inline-block;padding:2px 7px;border-radius:999px;font-family:var(--letra);font-size:11px;font-weight:700;background:var(--salvia);color:var(--tinta)}
-.pastilla--no{background:var(--terracota);color:#FFFDFA}
-.pie{margin-top:26px;padding-top:18px;border-top:1px solid var(--filete);font-size:13px;color:var(--madera)}
-.pie b{color:var(--tinta);font-weight:600}
-.medida--calculada{background:var(--crema)}
-.medida__inicial{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--madera)}
-.visor__totales{position:absolute;top:10px;left:12px;margin:0;display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:12px;color:var(--madera);pointer-events:none}
-.visor__totales b{color:var(--terracota);font-weight:600}
-.medida__valor{flex:1;text-align:right;font-family:var(--mono);font-size:17px;font-weight:600;color:var(--terracota);padding:6px 9px;font-variant-numeric:tabular-nums}
-.pestanas{display:flex;gap:6px;margin:0 0 22px;border-bottom:1px solid var(--filete)}
-.pestana{font-family:var(--letra);font-size:14.5px;font-weight:600;color:var(--madera);background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;cursor:pointer;transition:color .18s,border-color .18s}
-.pestana:hover{color:var(--tinta)}
-.pestana[aria-selected="true"]{color:var(--terracota);border-bottom-color:var(--terracota)}
-.pestana:focus-visible{outline:2px solid var(--terracota);outline-offset:2px;border-radius:6px}
+
+.pagina { max-width: 1000px; margin: 0 auto; padding: 24px 16px 40px; }
+
+/* encabezado */
+.cabecera { margin-bottom: 16px; }
+.antetitulo { margin: 0; font-size: 13px; color: #a64b3f; }
+.titular { margin: 2px 0 0; font-size: 24px; }
+.autor { margin: 2px 0 0; color: #5a4a38; }
+
+/* pestañas */
+.pestanas{display:flex;gap:8px;margin-bottom:16px}
+.pestana{font:inherit;color:#5a4a38;background:#f9f1e7;border:1px solid #e0cfbc;border-radius:12px;padding:8px 18px;cursor:pointer;box-shadow:0 1px 3px rgba(44,36,22,.06)}
+.pestana:hover{background:#fdf8f3}
+.pestana.activa{background:#fdf8f3;color:#2c2416;border-color:#c9b49b;box-shadow:0 3px 8px rgba(44,36,22,.12)}
 .panel[hidden]{display:none}
-.documento{background:#FFFDFA;border:1px solid var(--filete);border-radius:16px;box-shadow:var(--sombra);padding:44px 52px;max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.72;color:var(--tinta)}
-.documento p{margin:0 0 14px;text-align:left;hyphens:manual}
-.documento h3{font-size:19px;font-weight:700;margin:32px 0 12px;color:var(--tinta)}
-.documento h4{font-size:16.5px;font-weight:700;margin:26px 0 10px;color:var(--tinta)}
-.doc-num{display:inline-block;min-width:34px;color:var(--terracota);font-family:var(--mono);font-weight:600}
-.doc-cabecera{text-align:center;padding-bottom:22px;margin-bottom:8px;border-bottom:1px solid var(--filete)}
-.doc-cabecera p{text-align:center;margin:0 0 6px}
-.doc-congreso{font-weight:700;font-size:15.5px;line-height:1.5}
-.doc-fecha{font-size:14px;color:var(--madera)}
-.doc-codigo{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--terracota);margin-top:14px!important}
-.doc-titulo{font-size:25px;font-weight:700;margin:10px 0 10px;letter-spacing:-.2px}
-.doc-autor{font-size:16px;font-weight:600}
-.doc-filiacion{font-size:13px;color:var(--madera)}
-.doc-figura{margin:22px 0 24px;text-align:center}
-.doc-figura img{max-width:100%;height:auto;border:1px solid var(--filete);border-radius:8px;background:#fff}
-.doc-figura figcaption{max-width:620px;margin:10px auto 0;font-size:13.5px;line-height:1.55;color:var(--madera);text-align:left}
-.doc-figura figcaption b{color:var(--tinta)}
-.doc-formula{display:flex;align-items:center;justify-content:center;gap:28px;margin:16px 0 20px;font-size:19px;color:var(--tinta)}
-.doc-formula math{font-size:1.1em}
-.doc-formula__numero{font-family:var(--mono);font-size:13px;color:var(--madera)}
-.doc-referencias{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.6}
-.doc-referencias li{padding-left:22px;text-indent:-22px;margin-bottom:6px}
-.doc-notas{margin:28px 0 0;padding:16px 0 0 20px;border-top:1px solid var(--filete);font-size:13px;line-height:1.6;color:var(--madera)}
-.doc-notas li{margin-bottom:6px}
-.documento sup{font-size:.7em;line-height:0}
-.doc-enlace{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--filete)}
-.doc-enlace a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--filete);border-radius:12px;background:var(--crema-hondo);text-decoration:none;transition:border-color .18s,box-shadow .18s}
-.doc-enlace a:hover{border-color:var(--terracota);box-shadow:0 0 0 3px var(--terracota-08)}
-.doc-enlace a:focus-visible{outline:2px solid var(--terracota);outline-offset:2px}
-.doc-enlace__texto{font-size:15.5px;font-weight:700;color:var(--terracota)}
-.doc-enlace__texto::after{content:" \2197";font-weight:400}
-.doc-enlace__url{font-family:var(--mono);font-size:12px;color:var(--madera)}
-@media (max-width:1040px){
-  .pagina{padding:30px 14px 40px}
-  .titular{font-size:22px}
-  .sala{padding:20px}
-  .fila-superior{grid-template-columns:1fr}
-  .documento{padding:26px 20px;font-size:15px}
-  .visor{height:320px}
+
+.caja {
+  background: #fdf8f3;
+  border: 1px solid #e0cfbc;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
 }
-.visor{position:relative;height:360px;background:var(--crema-hondo);border:1px solid var(--filete);border-radius:12px;overflow:hidden}
-.visor canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.visor canvas.agarrado{cursor:grabbing}
-.visor__ayuda{position:absolute;top:10px;right:12px;margin:0;font-family:var(--mono);font-size:11px;color:var(--madera-clara);pointer-events:none}
-.visor__leyenda{position:absolute;left:12px;bottom:10px;margin:0;display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--madera);pointer-events:none}
-.visor__leyenda span{display:inline-flex;align-items:center;gap:6px}
-.muestra-cuadricula{display:inline-block;width:12px;height:12px;border:1px solid var(--madera-clara);background-image:linear-gradient(var(--madera-clara),var(--madera-clara)),linear-gradient(var(--madera-clara),var(--madera-clara));background-size:1px 100%,100% 1px;background-position:center,center;background-repeat:no-repeat;opacity:.8}
-.muestra-persona{display:inline-block;width:6px;height:12px;border-radius:3px 3px 1px 1px;background:rgba(139,111,71,.62)}
-@media (max-width:600px){
-  .visor__ayuda{display:none}
+.caja h2 { margin: 0 0 12px; font-size: 16px; font-weight: normal; }
+
+/* medidas */
+.medidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
 }
-@media (prefers-reduced-motion:reduce){
-  .medida__campo input{transition:none}
+.medida { display: flex; flex-direction: column; gap: 4px; }
+.rotulo { font-size: 13px; color: #5a4a38; }
+.campo { display: flex; align-items: center; gap: 6px; }
+.campo input {
+  font: inherit;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #c9b49b;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #2c2416;
+  text-align: right;
 }
+.campo input:focus { outline: 2px solid #8b6f47; outline-offset: 0; }
+.valor{flex:1;padding:6px 8px;text-align:right;background:#f5ebe0;border:1px solid #e8dccd;border-radius:8px}
+.unidad{color:#7a5f3c;min-width:22px}
+.error input { border-color: #a64b3f; background: #fbede8; }
+
+/* la tabla */
+.tabla-envoltorio { overflow-x: auto; }
+table.planilla {
+  border-collapse: separate;
+  border-spacing: 4px;
+  width: 100%;
+  font-size: 14px;
+}
+table.planilla th, table.planilla td {
+  border: 1px solid #e0cfbc;
+  border-radius: 8px;
+  padding: 5px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+table.planilla th { background: #f0e4d6; font-weight: normal; }
+table.planilla tbody th { text-align: right; }
+table.planilla th.esquina { background: #fdf8f3; color: #a67b5b; font-weight: normal; border-color: transparent; }
+.pastilla { color: #55704a; }
+.exportar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 14px; color: #5a4a38; }
+.exportar button{font:inherit;padding:5px 12px;border:1px solid #c9b49b;border-radius:8px;background:#fdf8f3;cursor:pointer}
+.exportar button:hover{background:#f5ebe0}
+.no-cumple { color: #a64b3f; }
+
+/* documentacion */
+.documento{background:#fdf8f3;border:1px solid #e0cfbc;border-radius:4px;padding:20px 24px;max-width:780px}
+.doc-cabecera { text-align: center; border-bottom: 1px solid #e8dccd; padding-bottom: 12px; margin-bottom: 8px; }
+.doc-cabecera p { margin: 2px 0; }
+.doc-fecha, .doc-filiacion, .doc-codigo { font-size: 13px; color: #7a5f3c; }
+.doc-titulo { margin: 8px 0 4px; font-size: 20px; }
+.documento h3 { font-size: 16px; font-weight: normal; margin: 16px 0 8px; }
+.documento p { margin: 0 0 10px; }
+.documento sup { font-size: .7em; }
+.doc-enlace { margin-top: 16px; }
+.doc-enlace a { color: #8b5a3c; }
+.direccion { display: block; font-size: 13px; color: #7a5f3c; }
+
+.pie{margin-top:24px;font-size:13px;color:#7a5f3c}
 </style>
 </head>
 <body>
+
 <main class="pagina">
+
+  <!-- encabezado -->
   <header class="cabecera">
     <p class="antetitulo">Acústica de Recintos</p>
     <h1 class="titular">Extensión del criterio de Bonello</h1>
     <p class="autor">Indio Gauvron</p>
   </header>
 
-  <nav class="pestanas" role="tablist" aria-label="Secciones">
-    <button type="button" class="pestana" role="tab" id="pestanaCalculo" aria-controls="panelCalculo" aria-selected="true">Cálculo</button>
-    <button type="button" class="pestana" role="tab" id="pestanaDocumentacion" aria-controls="panelDocumentacion" aria-selected="false" tabindex="-1">Documentación</button>
+  <nav class="pestanas">
+    <button type="button" class="pestana activa" id="pestanaCalculo">Cálculo</button>
+    <button type="button" class="pestana" id="pestanaDocumentacion">Documentación</button>
   </nav>
 
-  <div class="panel" id="panelCalculo" role="tabpanel" aria-labelledby="pestanaCalculo">
-  <section class="sala">
-    <div class="fila-superior">
-      <div>
-        <p class="sala__tipo">Dimensiones</p>
-        <div class="medidas">
-          <label class="medida" id="filaLargo">
-            <span class="medida__rotulo">Largo <span class="medida__inicial">(L)</span></span>
-            <span class="medida__campo"><input id="campoLargo" type="text" inputmode="decimal" value="4,870" autocomplete="off"><span class="medida__unidad">m</span></span>
-          </label>
-          <label class="medida" id="filaAncho">
-            <span class="medida__rotulo">Ancho <span class="medida__inicial">(W)</span></span>
-            <span class="medida__campo"><input id="campoAncho" type="text" inputmode="decimal" value="4,120" autocomplete="off"><span class="medida__unidad">m</span></span>
-          </label>
-          <label class="medida" id="filaAlto">
-            <span class="medida__rotulo">Alto <span class="medida__inicial">(H)</span></span>
-            <span class="medida__campo"><input id="campoAlto" type="text" inputmode="decimal" value="3,500" autocomplete="off"><span class="medida__unidad">m</span></span>
-          </label>
-          <div class="medida medida--calculada">
-            <span class="medida__rotulo">Volumen <span class="medida__inicial">(V)</span></span>
-            <span class="medida__valor" id="valorVolumen">70,225</span><span class="medida__unidad">m³</span>
-          </div>
-          <div class="medida medida--calculada">
-            <span class="medida__rotulo">Superficie total <span class="medida__inicial">(S)</span></span>
-            <span class="medida__valor" id="valorSuperficie">103,059</span><span class="medida__unidad">m²</span>
-          </div>
+  <!-- calculo -->
+  <div class="panel" id="panelCalculo">
+    <section class="caja">
+      <h2>Dimensiones del Recinto</h2>
+      <div class="medidas">
+        <label class="medida" id="filaLargo">
+          <span class="rotulo">Largo (L)</span>
+          <span class="campo"><input id="campoLargo" type="text" inputmode="decimal" value="4,870" autocomplete="off"><span class="unidad">m</span></span>
+        </label>
+        <label class="medida" id="filaAncho">
+          <span class="rotulo">Ancho (W)</span>
+          <span class="campo"><input id="campoAncho" type="text" inputmode="decimal" value="4,120" autocomplete="off"><span class="unidad">m</span></span>
+        </label>
+        <label class="medida" id="filaAlto">
+          <span class="rotulo">Alto (H)</span>
+          <span class="campo"><input id="campoAlto" type="text" inputmode="decimal" value="3,500" autocomplete="off"><span class="unidad">m</span></span>
+        </label>
+        <div class="medida">
+          <span class="rotulo">Volumen (V)</span>
+          <span class="campo"><span class="valor" id="valorVolumen">70,225</span><span class="unidad">m³</span></span>
+        </div>
+        <div class="medida">
+          <span class="rotulo">Superficie total (S)</span>
+          <span class="campo"><span class="valor" id="valorSuperficie">103,059</span><span class="unidad">m²</span></span>
         </div>
       </div>
-      <div>
-        <p class="sala__tipo">Vista del recinto</p>
-        <div class="visor" id="visorRecinto">
-          <canvas id="lienzoRecinto" role="img" aria-label="Vista del recinto"></canvas>
-          <p class="visor__ayuda">Arrastrá para girar</p>
-          <p class="visor__totales" id="totalesRecinto"></p>
-          <p class="visor__leyenda" id="leyendaRecinto"></p>
-        </div>
-      </div>
-    </div>
-    <div class="bloque-tabla">
-      <p class="sala__tipo">Distribución de Modos por Banda y Temperatura</p>
+    </section>
+    <section class="caja">
+      <h2>Distribución de Modos por Banda y Temperatura</h2>
       <div class="tabla-envoltorio"><table class="planilla" id="tablaPlanilla"></table></div>
-    </div>
-  </section>
+      <p class="exportar">Exportar resultados:
+        <button type="button" id="exportarHtml">HTML</button>
+        <button type="button" id="exportarPng">PNG</button>
+        <button type="button" id="exportarPdf">PDF</button>
+        <button type="button" id="exportarJson">JSON</button>
+        <button type="button" id="exportarCsv">CSV</button>
+      </p>
+    </section>
   </div>
 
-  <div class="panel" id="panelDocumentacion" role="tabpanel" aria-labelledby="pestanaDocumentacion" hidden>
+  <!-- documentacion: resumen del trabajo + link al pdf -->
+  <div class="panel" id="panelDocumentacion" hidden>
 <article class="documento" id="documentoTrabajo"><header class="doc-cabecera"><p class="doc-congreso">XIII Congreso Argentino de Acústica<br>VII Jornadas de Acústica, Electroacústica y Áreas Vinculadas</p><p class="doc-fecha">Buenos Aires, 29 y 30 de octubre de 2015</p><p class="doc-codigo">AdAA2015-A002</p><h2 class="doc-titulo">Extensión del criterio de Bonello</h2><p class="doc-autor">Indio Gauvron <sup>(a)</sup></p><p class="doc-filiacion">(a) Técnico independiente, CABA, Argentina. E-mail: in_dio_ar@yahoo.com.ar</p></header>
 <h3>Resumen</h3>
 <p>Los modos de resonancia en pequeños recintos revisten vital importancia en el diseño de aquellos lugares donde se pretende una escucha objetiva del sonido, por ejemplo: estudios de grabación, radio, mastering, etc. La optimización de recintos, en base a sus proporciones, por diferentes métodos ha sido gradualmente refinada a lo largo del tiempo desde el criterio de Bolt.</p>
 <p>Dentro de los variados métodos existentes se propone una optimización o extensión del criterio de Bonello. Dados los concretos principios en el cual se basa, además de un simplificado algoritmo de cálculo, se desarrolló una variante que selecciona aquellas relaciones sólidas y débiles mediante un software de simple implementación. De esta manera se abre una nueva paleta de posibilidades como auxiliar para el cálculo de las proporciones de un recinto. Los resultados se muestran en forma de tabla con una categorización cuantitativa de los parámetros relevantes para su posterior aplicación.</p>
-<div class="doc-enlace"><a href="https://adaa.org.ar/wp-content/uploads/2021/04/adaa2015-002.pdf" target="_blank" rel="noopener"><span class="doc-enlace__texto">Documento completo (PDF)</span><span class="doc-enlace__url">adaa.org.ar · adaa2015-002.pdf</span></a></div></article>
+<div class="doc-enlace"><a href="https://adaa.org.ar/wp-content/uploads/2021/04/adaa2015-002.pdf" target="_blank" rel="noopener">Documento completo (PDF)<span class="direccion">adaa.org.ar · adaa2015-002.pdf</span></a></div></article>
   </div>
 
-  <footer class="pie">Desarrollo y programación: <b>Indio Gauvron</b><br>Colaboración: <b>Santiago Capisto</b></footer>
+  <footer class="pie">Desarrollo y programación: Indio Gauvron<br>Colaboración: Santiago Capisto</footer>
 </main>
 
 <script id="hoja-de-calculo">
+// hace de Excel para que la macro de Indio corra igual que en la planilla
+
 var Single = Float32Array;
 var Integer = Int16Array;
 
@@ -211,17 +196,11 @@ function Erase(matriz) {
   }
 }
 
-function Sqr(x) {
-  return Math.sqrt(x);
-}
-
-function CSng(x) {
-  return Math.fround(x);
-}
+function Sqr(x) { return Math.sqrt(x); }
+function CSng(x) { return Math.fround(x); }
 
 var hoja = {
   celdas: {},
-  registro: [],
   letraDe: function (col) {
     var letras = "";
     while (col > 0) {
@@ -234,58 +213,28 @@ var hoja = {
   leer: function (direccion) {
     var v = this.celdas[direccion];
     return v === undefined ? "" : v;
-  },
-  escribir: function (direccion, valor) {
-    this.celdas[direccion] = valor;
   }
 };
 
-function celdaDeHoja(direccion, fila, col) {
-  var celda = {};
-  Object.defineProperty(celda, "Value", {
-    get: function () {
-      return hoja.leer(direccion);
-    },
-    set: function (valor) {
-      hoja.escribir(direccion, valor);
-      hoja.registro.push({
-        celda: direccion,
-        fila: fila,
-        col: col,
-        valor: valor,
-        Temp: typeof Temp == "undefined" ? null : Temp,
-        m: typeof m == "undefined" ? null : m
-      });
-    }
-  });
-  return celda;
+function Cells(fila, col, valor) {
+  var dir = hoja.letraDe(col) + fila;
+  if (arguments.length > 2) hoja.celdas[dir] = valor;
+  return hoja.leer(dir);
 }
 
-function Cells(fila, col) {
-  return celdaDeHoja(hoja.letraDe(col) + fila, fila, col);
+function Range(dir, valor) {
+  if (arguments.length > 1) hoja.celdas[dir] = valor;
+  return hoja.leer(dir);
 }
 
-function Range(direccion) {
-  var partes = /^([A-Z]+)(\d+)$/.exec(direccion);
-  var col = 0;
-  for (var k = 0; k < partes[1].length; k++) {
-    col = col * 26 + (partes[1].charCodeAt(k) - 64);
-  }
-  return celdaDeHoja(direccion, parseInt(partes[2], 10), col);
-}
-
-hoja.escribir("B6", "Largo");
-hoja.escribir("B7", "Ancho");
-hoja.escribir("B8", "Alto");
-hoja.escribir("C6", 4.87);
-hoja.escribir("C7", 4.12);
-hoja.escribir("C8", 3.5);
 for (var tt = 0; tt <= 8; tt++) {
-  hoja.escribir(hoja.letraDe(6 + tt) + "4", 17 + tt);
+  hoja.celdas[hoja.letraDe(6 + tt) + "4"] = 17 + tt;
 }
 </script>
 
-<script id="matematica-indio-gauvron">
+<script id="matematica">
+// matemática - Indio Gauvron
+
 //Para Capisto de Indio gauvron  (7/12/2026)
 //Declaro todas las variables
 var largo;
@@ -352,9 +301,9 @@ function ext_bonello() {
 //¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
 //rutina para modos con combinatoria hasta el comf
 var Cson;
-largo = Range("C6").Value;
-ancho = Range("C7").Value;
-alto = Range("C8").Value;
+largo = Range("C6");
+ancho = Range("C7");
+alto = Range("C8");
 comf = 9;    //limito hasta 9 la combinatoria (lo cual sobra)
 i = 0;
 for (nx = 0; nx <= comf; nx++) {
@@ -388,19 +337,19 @@ for (Temp = 0; Temp <= 8; Temp++) {   //barrido para cada temperatura
     muestro_Ext_bonello();
 //¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
 //____________________
-    cirterio_Bonello();
+    criterio_Bonello();
 //¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
 }
 
 function muestro_Ext_bonello() {
 for (Temp = 0; Temp <= 8; Temp++) {
     for (m = 0; m <= 14; m++) {
-        Cells(5 + m, 6 + Temp).Value = MTF[m][Temp];
+        Cells(5 + m, 6 + Temp, MTF[m][Temp]);
     }
 }
 }
 
-function cirterio_Bonello() {
+function criterio_Bonello() {
 //adjudico, momentáneamente, como límite para analizar 250 Hz
 //más adelante le pondremos la froom
 var co1;
@@ -415,20 +364,20 @@ for (Temp = 0; Temp <= 8; Temp++) {
                 if (MTF[m][Temp] == 1) {
                     co1 = co1 + 1;
                     if (co1 == 3) {
-                        Cells(3, Temp + 6).Value = "No cumple";
+                        Cells(3, Temp + 6, "No cumple");
                         break;
                     } else {
                         if (co1 == 2) {
-                            Cells(3, Temp + 6).Value = "Cumple nc";
+                            Cells(3, Temp + 6, "Cumple nc");
                         } else {
-                            Cells(3, Temp + 6).Value = "Cumple c";
+                            Cells(3, Temp + 6, "Cumple c");
                         }
                     }
                 } else {
                     if (MTF[m][Temp] < MTF[m + 1][Temp]) {
-                        Cells(3, Temp + 6).Value = "Cumple";
+                        Cells(3, Temp + 6, "Cumple");
                     } else {
-                        Cells(3, Temp + 6).Value = "No cumple";
+                        Cells(3, Temp + 6, "No cumple");
                         break;
                     }
                 }
@@ -447,50 +396,22 @@ return CSng(Sqr(Math.pow((nx / lx), 2) + Math.pow((ny / ly), 2) + Math.pow((nz /
 }
 </script>
 
-<script id="interfaz-santiago-capisto">
+<script id="interfaz">
+// interfaz: todo lo que se ve y se toca
+
 (function () {
   var campos = [
     { campo: "campoLargo", fila: "filaLargo", celda: "C6" },
     { campo: "campoAncho", fila: "filaAncho", celda: "C7" },
     { campo: "campoAlto", fila: "filaAlto", celda: "C8" }
   ];
+  var ultimas = null;
 
-  var CARAS = [
-    { v: [0, 2, 6, 4], n: [-1, 0, 0] },
-    { v: [1, 3, 7, 5], n: [1, 0, 0] },
-    { v: [0, 1, 5, 4], n: [0, -1, 0] },
-    { v: [2, 3, 7, 6], n: [0, 1, 0] },
-    { v: [0, 1, 3, 2], n: [0, 0, -1] },
-    { v: [4, 5, 7, 6], n: [0, 0, 1] }
-  ];
-
-  var PASOS = [0.25, 0.5, 1, 2, 5, 10];
-
-  var visor = {
-    lienzo: null,
-    ctx: null,
-    anchoPx: 0,
-    altoPx: 0,
-    objetivo: [4.87, 4.12, 3.5],
-    actual: [4.87, 4.12, 3.5],
-    giro: 0.72,
-    elevacion: 0.5,
-    arrastrando: false,
-    ultimoX: 0,
-    ultimoY: 0,
-    tiempoAnterior: 0,
-    calmo: false
-  };
-
-  function $(id) {
-    return document.getElementById(id);
-  }
+  function $(id) { return document.getElementById(id); }
 
   function leerMedida(texto) {
     var limpio = String(texto).replace(/\s/g, "").replace(",", ".");
-    if (!/^\d+(\.\d+)?$/.test(limpio)) {
-      return NaN;
-    }
+    if (!/^\d+(\.\d+)?$/.test(limpio)) return NaN;
     return parseFloat(limpio);
   }
 
@@ -510,9 +431,7 @@ return CSng(Sqr(Math.pow((nx / lx), 2) + Math.pow((ny / ly), 2) + Math.pow((nz /
   }
 
   function rotuloBanda(valor) {
-    if (Math.round(valor) == valor) {
-      return String(valor);
-    }
+    if (Math.round(valor) == valor) return String(valor);
     return conComa(valor, 1);
   }
 
@@ -520,12 +439,13 @@ return CSng(Sqr(Math.pow((nx / lx), 2) + Math.pow((ny / ly), 2) + Math.pow((nz /
     return hoja.letraDe(6 + t);
   }
 
+  // arma la tabla con lo que la macro dejó en F3:N19
   function armarTabla() {
     var t, m;
     var html = '<thead><tr class="veredictos"><th class="esquina"></th>';
     for (t = 0; t <= 8; t++) {
       var ver = String(hoja.leer(columna(t) + "3"));
-      var clase = ver.indexOf("Cumple") == 0 ? "pastilla" : "pastilla pastilla--no";
+      var clase = ver.indexOf("Cumple") == 0 ? "pastilla" : "pastilla no-cumple";
       html += '<td><span class="' + clase + '">' + ver + '</span></td>';
     }
     html += '</tr><tr class="temperaturas"><th class="esquina">Hz \\ °C</th>';
@@ -540,417 +460,7 @@ return CSng(Sqr(Math.pow((nx / lx), 2) + Math.pow((ny / ly), 2) + Math.pow((nz /
       }
       html += '</tr>';
     }
-    html += '</tbody>';
-    $("tablaPlanilla").innerHTML = html;
-  }
-
-  function volumenDe(l, a, h) {
-    return l * a * h;
-  }
-
-  function superficieDe(l, a, h) {
-    return 2 * (l * a + l * h + a * h);
-  }
-
-  function pasoDeCuadricula(medidaMayor) {
-    for (var k = 0; k < PASOS.length; k++) {
-      if (medidaMayor / PASOS[k] <= 8) {
-        return PASOS[k];
-      }
-    }
-    return PASOS[PASOS.length - 1];
-  }
-
-  function textoPaso(paso) {
-    if (paso < 1) {
-      return conComa(paso * 100, 0) + " cm";
-    }
-    return conComa(paso, 0) + " m";
-  }
-
-  function fijarMedidasVisor(l, a, h) {
-    visor.objetivo = [l, a, h];
-    if (visor.calmo || !visor.ctx) {
-      visor.actual = [l, a, h];
-    }
-    var paso = pasoDeCuadricula(Math.max(l, a));
-    $("leyendaRecinto").innerHTML = '<span><i class="muestra-cuadricula"></i>Cuadrícula: ' + textoPaso(paso) + '</span>' +
-      '<span><i class="muestra-persona"></i>Figura: 1,75 m</span>';
-    $("totalesRecinto").innerHTML = '<span>Volumen (V) <b>' + conMiles(volumenDe(l, a, h), 3) + ' m³</b></span>' +
-      '<span>Superficie total (S) <b>' + conMiles(superficieDe(l, a, h), 3) + ' m²</b></span>';
-    $("lienzoRecinto").setAttribute("aria-label", "Recinto: largo (L) " + conComa(l, 3) + " m, ancho (W) " + conComa(a, 3) + " m, alto (H) " + conComa(h, 3) + " m, volumen (V) " + conMiles(volumenDe(l, a, h), 3) + " m³, superficie total (S) " + conMiles(superficieDe(l, a, h), 3) + " m². Cuadrícula de " + textoPaso(paso) + " y figura humana de 1,75 m como referencia.");
-  }
-
-  function ajustarLienzo() {
-    if (!visor.ctx) {
-      return;
-    }
-    var caja = $("visorRecinto").getBoundingClientRect();
-    var densidad = window.devicePixelRatio || 1;
-    visor.anchoPx = Math.max(10, caja.width);
-    visor.altoPx = Math.max(10, caja.height);
-    visor.lienzo.width = Math.round(visor.anchoPx * densidad);
-    visor.lienzo.height = Math.round(visor.altoPx * densidad);
-    visor.ctx.setTransform(densidad, 0, 0, densidad, 0, 0);
-  }
-
-  function armarGeometria() {
-    var L = visor.actual[0], A = visor.actual[1], H = visor.actual[2];
-    var radio = Math.sqrt(L * L + A * A + H * H) / 2;
-    var lado = Math.min(visor.anchoPx * 0.86, visor.altoPx * 1.25);
-    return {
-      L: L, A: A, H: H,
-      distancia: radio * 3.6,
-      escala: lado * 0.3 / radio,
-      cx: visor.anchoPx / 2,
-      cy: visor.altoPx * 0.45
-    };
-  }
-
-  function rotar(p, geo, desplazar) {
-    var x = p[0];
-    var y = desplazar ? p[1] - geo.H / 2 : p[1];
-    var z = p[2];
-    var c1 = Math.cos(visor.giro), s1 = Math.sin(visor.giro);
-    var x1 = x * c1 - z * s1;
-    var z1 = x * s1 + z * c1;
-    var c2 = Math.cos(visor.elevacion), s2 = Math.sin(visor.elevacion);
-    return [x1, y * c2 - z1 * s2, y * s2 + z1 * c2];
-  }
-
-  function proyectar(p, geo) {
-    var r = rotar(p, geo, true);
-    var f = geo.distancia / (geo.distancia - r[2]);
-    return { x: geo.cx + r[0] * geo.escala * f, y: geo.cy - r[1] * geo.escala * f, z: r[2] };
-  }
-
-  function esquinas(geo) {
-    var lista = [];
-    for (var i = 0; i < 8; i++) {
-      lista.push([(i & 1) ? geo.L / 2 : -geo.L / 2, (i & 2) ? geo.H : 0, (i & 4) ? geo.A / 2 : -geo.A / 2]);
-    }
-    return lista;
-  }
-
-  function caraDeFrente(cara, puntos, geo) {
-    var c = [0, 0, 0];
-    for (var k = 0; k < 4; k++) {
-      c[0] += puntos[cara.v[k]][0] / 4;
-      c[1] += puntos[cara.v[k]][1] / 4;
-      c[2] += puntos[cara.v[k]][2] / 4;
-    }
-    var cr = rotar(c, geo, true);
-    var nr = rotar(cara.n, geo, false);
-    return nr[0] * (0 - cr[0]) + nr[1] * (0 - cr[1]) + nr[2] * (geo.distancia - cr[2]) > 0;
-  }
-
-  function trazarCara(cara, pantalla) {
-    var ctx = visor.ctx;
-    ctx.beginPath();
-    ctx.moveTo(pantalla[cara.v[0]].x, pantalla[cara.v[0]].y);
-    for (var k = 1; k < 4; k++) {
-      ctx.lineTo(pantalla[cara.v[k]].x, pantalla[cara.v[k]].y);
-    }
-    ctx.closePath();
-  }
-
-  function linea3d(p1, p2, geo) {
-    var a = proyectar(p1, geo), b = proyectar(p2, geo);
-    visor.ctx.moveTo(a.x, a.y);
-    visor.ctx.lineTo(b.x, b.y);
-  }
-
-  function dibujarCuadricula(geo) {
-    var ctx = visor.ctx;
-    var paso = pasoDeCuadricula(Math.max(geo.L, geo.A));
-    var x0 = -geo.L / 2, z0 = -geo.A / 2;
-    ctx.beginPath();
-    for (var x = x0 + paso; x < geo.L / 2 - 1e-6; x += paso) {
-      linea3d([x, 0, z0], [x, 0, -z0], geo);
-    }
-    for (var z = z0 + paso; z < geo.A / 2 - 1e-6; z += paso) {
-      linea3d([x0, 0, z], [-x0, 0, z], geo);
-    }
-    ctx.strokeStyle = "rgba(139,111,71,0.32)";
-    ctx.lineWidth = 1;
-    ctx.setLineDash([]);
-    ctx.stroke();
-  }
-
-  function aristas() {
-    var lista = [];
-    for (var i = 0; i < 8; i++) {
-      for (var j = i + 1; j < 8; j++) {
-        var dif = i ^ j;
-        if (dif == 1 || dif == 2 || dif == 4) {
-          lista.push([i, j, dif]);
-        }
-      }
-    }
-    return lista;
-  }
-
-  var ARISTAS = aristas();
-
-  function carasDeArista(i, j) {
-    var lista = [];
-    for (var k = 0; k < CARAS.length; k++) {
-      if (CARAS[k].v.indexOf(i) >= 0 && CARAS[k].v.indexOf(j) >= 0) {
-        lista.push(k);
-      }
-    }
-    return lista;
-  }
-
-  function dibujarCota(a, b, texto, centro) {
-    var ctx = visor.ctx;
-    var dx = b.x - a.x, dy = b.y - a.y;
-    var largo = Math.sqrt(dx * dx + dy * dy) || 1;
-    var ux = dx / largo, uy = dy / largo;
-    var nx = -uy, ny = ux;
-    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    if ((mx - centro.x) * nx + (my - centro.y) * ny < 0) {
-      nx = -nx;
-      ny = -ny;
-    }
-    var sep = 16;
-    var a2x = a.x + nx * sep, a2y = a.y + ny * sep;
-    var b2x = b.x + nx * sep, b2y = b.y + ny * sep;
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.moveTo(a.x + nx * 4, a.y + ny * 4);
-    ctx.lineTo(a.x + nx * (sep + 5), a.y + ny * (sep + 5));
-    ctx.moveTo(b.x + nx * 4, b.y + ny * 4);
-    ctx.lineTo(b.x + nx * (sep + 5), b.y + ny * (sep + 5));
-    ctx.strokeStyle = "rgba(184,92,80,0.45)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(a2x, a2y);
-    ctx.lineTo(b2x, b2y);
-    var tx = (ux + nx) * 4, ty = (uy + ny) * 4;
-    ctx.moveTo(a2x - tx, a2y - ty);
-    ctx.lineTo(a2x + tx, a2y + ty);
-    ctx.moveTo(b2x - tx, b2y - ty);
-    ctx.lineTo(b2x + tx, b2y + ty);
-    ctx.strokeStyle = "#B85C50";
-    ctx.lineWidth = 1.3;
-    ctx.stroke();
-    ctx.font = "600 12px 'JetBrains Mono', ui-monospace, monospace";
-    var anchoTexto = ctx.measureText(texto).width;
-    ctx.lineJoin = "round";
-    if (Math.abs(uy) > 0.8) {
-      var angulo = Math.atan2(uy, ux);
-      if (angulo > 0) {
-        angulo -= Math.PI;
-      }
-      var rx = mx + nx * (sep + 12), ry = my + ny * (sep + 12);
-      var alinear = "center";
-      if (anchoTexto > largo - 8) {
-        var abajo = a.y > b.y ? a : b;
-        rx = abajo.x + nx * (sep + 12);
-        ry = abajo.y + ny * (sep + 12);
-        alinear = "left";
-      }
-      ctx.save();
-      ctx.translate(rx, ry);
-      ctx.rotate(angulo);
-      ctx.textAlign = alinear;
-      ctx.textBaseline = "middle";
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = "#F5EBE0";
-      ctx.strokeText(texto, 0, 0);
-      ctx.fillStyle = "#B85C50";
-      ctx.fillText(texto, 0, 0);
-      ctx.restore();
-      return;
-    }
-    var lejos = sep + 10 + Math.abs(nx) * anchoTexto / 2 + Math.abs(ny) * 6;
-    var px = mx + nx * lejos, py = my + ny * lejos;
-    px = Math.max(anchoTexto / 2 + 8, Math.min(visor.anchoPx - anchoTexto / 2 - 8, px));
-    py = Math.max(30, Math.min(visor.altoPx - 34, py));
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = "#F5EBE0";
-    ctx.strokeText(texto, px, py);
-    ctx.fillStyle = "#B85C50";
-    ctx.fillText(texto, px, py);
-  }
-
-  function elegirArista(lista, pantalla, criterio) {
-    var mejor = null, valor = 0;
-    for (var k = 0; k < lista.length; k++) {
-      var a = pantalla[lista[k][0]], b = pantalla[lista[k][1]];
-      var v = criterio(a, b);
-      if (mejor === null || v > valor) {
-        mejor = lista[k];
-        valor = v;
-      }
-    }
-    return mejor;
-  }
-
-  function dibujarCotas(geo, pantalla) {
-    var centro = proyectar([0, geo.H / 2, 0], geo);
-    var deLargo = elegirArista([[0, 1], [4, 5]], pantalla, function (a, b) { return a.y + b.y; });
-    var deAncho = elegirArista([[0, 4], [1, 5]], pantalla, function (a, b) { return a.y + b.y; });
-    var deAlto = elegirArista([[0, 2], [1, 3], [4, 6], [5, 7]], pantalla, function (a, b) { return -(a.x + b.x); });
-    dibujarCota(pantalla[deLargo[0]], pantalla[deLargo[1]], "Largo (L) " + conComa(visor.objetivo[0], 3) + " m", centro);
-    dibujarCota(pantalla[deAncho[0]], pantalla[deAncho[1]], "Ancho (W) " + conComa(visor.objetivo[1], 3) + " m", centro);
-    dibujarCota(pantalla[deAlto[0]], pantalla[deAlto[1]], "Alto (H) " + conComa(visor.objetivo[2], 3) + " m", centro);
-  }
-
-  function dibujarPersona(geo) {
-    var ctx = visor.ctx;
-    var x = geo.L * 0.2, z = -geo.A * 0.24;
-    var pie = proyectar([x, 0, z], geo);
-    var cabeza = proyectar([x, 1.75, z], geo);
-    var vx = cabeza.x - pie.x, vy = cabeza.y - pie.y;
-    var alto = Math.sqrt(vx * vx + vy * vy);
-    if (alto < 2) {
-      return;
-    }
-    var k = alto / 1.75;
-    var ux = -vy / alto, uy = vx / alto;
-    function punto(u, v) {
-      return [pie.x + ux * u * k + vx / 1.75 * v, pie.y + uy * u * k + vy / 1.75 * v];
-    }
-    var silueta = [[-0.09, 0], [-0.13, 0.86], [-0.22, 0.9], [-0.25, 1.42], [-0.12, 1.52], [0.12, 1.52], [0.25, 1.42], [0.22, 0.9], [0.13, 0.86], [0.09, 0], [0.02, 0], [0, 0.78], [-0.02, 0]];
-    ctx.beginPath();
-    for (var n = 0; n < silueta.length; n++) {
-      var q = punto(silueta[n][0], silueta[n][1]);
-      if (n == 0) {
-        ctx.moveTo(q[0], q[1]);
-      } else {
-        ctx.lineTo(q[0], q[1]);
-      }
-    }
-    ctx.closePath();
-    var centroCabeza = punto(0, 1.64);
-    ctx.moveTo(centroCabeza[0] + 0.11 * k, centroCabeza[1]);
-    ctx.arc(centroCabeza[0], centroCabeza[1], 0.11 * k, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(139,111,71,0.62)";
-    ctx.fill();
-  }
-
-  function dibujarRecinto() {
-    var ctx = visor.ctx;
-    var geo = armarGeometria();
-    var puntos = esquinas(geo);
-    var pantalla = [];
-    var k;
-    for (k = 0; k < 8; k++) {
-      pantalla.push(proyectar(puntos[k], geo));
-    }
-    var deFrente = [];
-    for (k = 0; k < CARAS.length; k++) {
-      deFrente.push(caraDeFrente(CARAS[k], puntos, geo));
-    }
-    ctx.clearRect(0, 0, visor.anchoPx, visor.altoPx);
-    for (k = 0; k < CARAS.length; k++) {
-      if (!deFrente[k]) {
-        trazarCara(CARAS[k], pantalla);
-        ctx.fillStyle = k == 2 ? "#FDF8F3" : "rgba(253,248,243,0.62)";
-        ctx.fill();
-      }
-    }
-    dibujarCuadricula(geo);
-    dibujarPersona(geo);
-    for (k = 0; k < CARAS.length; k++) {
-      if (deFrente[k]) {
-        trazarCara(CARAS[k], pantalla);
-        ctx.fillStyle = "rgba(184,92,80,0.06)";
-        ctx.fill();
-      }
-    }
-    for (k = 0; k < ARISTAS.length; k++) {
-      var ar = ARISTAS[k];
-      var caras = carasDeArista(ar[0], ar[1]);
-      var oculta = !deFrente[caras[0]] && !deFrente[caras[1]];
-      ctx.beginPath();
-      ctx.moveTo(pantalla[ar[0]].x, pantalla[ar[0]].y);
-      ctx.lineTo(pantalla[ar[1]].x, pantalla[ar[1]].y);
-      if (oculta) {
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "rgba(44,36,22,0.30)";
-        ctx.lineWidth = 1;
-      } else {
-        ctx.setLineDash([]);
-        ctx.strokeStyle = "#2C2416";
-        ctx.lineWidth = 1.6;
-      }
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
-    dibujarCotas(geo, pantalla);
-  }
-
-  function cuadro(tiempo) {
-    var dt = visor.tiempoAnterior ? Math.min(0.05, (tiempo - visor.tiempoAnterior) / 1000) : 0;
-    visor.tiempoAnterior = tiempo;
-    var suave = Math.min(1, dt * 6);
-    for (var k = 0; k < 3; k++) {
-      visor.actual[k] += (visor.objetivo[k] - visor.actual[k]) * suave;
-    }
-    if (visor.lienzo.offsetParent !== null) {
-      dibujarRecinto();
-    }
-    window.requestAnimationFrame(cuadro);
-  }
-
-  function alApretar(ev) {
-    visor.arrastrando = true;
-    visor.ultimoX = ev.clientX;
-    visor.ultimoY = ev.clientY;
-    visor.lienzo.classList.add("agarrado");
-    if (visor.lienzo.setPointerCapture) {
-      visor.lienzo.setPointerCapture(ev.pointerId);
-    }
-  }
-
-  function alMover(ev) {
-    if (!visor.arrastrando) {
-      return;
-    }
-    visor.giro += (ev.clientX - visor.ultimoX) * 0.01;
-    visor.elevacion = Math.max(0.12, Math.min(1.25, visor.elevacion + (ev.clientY - visor.ultimoY) * 0.006));
-    visor.ultimoX = ev.clientX;
-    visor.ultimoY = ev.clientY;
-    if (visor.calmo) {
-      dibujarRecinto();
-    }
-  }
-
-  function alSoltar() {
-    if (!visor.arrastrando) {
-      return;
-    }
-    visor.arrastrando = false;
-    visor.lienzo.classList.remove("agarrado");
-  }
-
-  function prepararVisor() {
-    visor.lienzo = $("lienzoRecinto");
-    visor.calmo = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    var ctx = null;
-    try {
-      ctx = visor.lienzo.getContext("2d");
-    } catch (e) {
-      ctx = null;
-    }
-    if (!ctx) {
-      return;
-    }
-    visor.ctx = ctx;
-    ajustarLienzo();
-    window.addEventListener("resize", ajustarLienzo);
-    visor.lienzo.addEventListener("pointerdown", alApretar);
-    visor.lienzo.addEventListener("pointermove", alMover);
-    visor.lienzo.addEventListener("pointerup", alSoltar);
-    visor.lienzo.addEventListener("pointercancel", alSoltar);
-    window.requestAnimationFrame(cuadro);
+    $("tablaPlanilla").innerHTML = html + '</tbody>';
   }
 
   function recalcular() {
@@ -960,63 +470,258 @@ return CSng(Sqr(Math.pow((nx / lx), 2) + Math.pow((ny / ly), 2) + Math.pow((nz /
       var v = leerMedida($(campos[k].campo).value);
       var bien = !isNaN(v) && v >= 1 && v <= 40;
       if (bien) {
-        $(campos[k].fila).classList.remove("medida--error");
+        $(campos[k].fila).classList.remove("error");
       } else {
-        $(campos[k].fila).classList.add("medida--error");
+        $(campos[k].fila).classList.add("error");
         todoBien = false;
       }
       valores.push(v);
     }
-    if (!todoBien) {
-      return;
-    }
+    if (!todoBien) return;
+
     for (k = 0; k < campos.length; k++) {
-      Range(campos[k].celda).Value = valores[k];
+      Range(campos[k].celda, valores[k]);
     }
     ext_bonello();
     armarTabla();
-    $("valorVolumen").textContent = conMiles(volumenDe(valores[0], valores[1], valores[2]), 3);
-    $("valorSuperficie").textContent = conMiles(superficieDe(valores[0], valores[1], valores[2]), 3);
-    fijarMedidasVisor(valores[0], valores[1], valores[2]);
+
+    var l = valores[0], a = valores[1], h = valores[2];
+    ultimas = { largo: l, ancho: a, alto: h, volumen: l * a * h, superficie: 2 * (l * a + l * h + a * h) };
+    $("valorVolumen").textContent = conMiles(ultimas.volumen, 3);
+    $("valorSuperficie").textContent = conMiles(ultimas.superficie, 3);
   }
+
+  // exportar (html, png, pdf, json y csv)
+
+  function juntarResultados() {
+    var r = {
+      recinto: {
+        largo_m: ultimas.largo,
+        ancho_m: ultimas.ancho,
+        alto_m: ultimas.alto,
+        volumen_m3: Number(ultimas.volumen.toFixed(3)),
+        superficie_total_m2: Number(ultimas.superficie.toFixed(3))
+      },
+      temperaturas_C: [],
+      veredictos: [],
+      bandas_Hz: [],
+      modos: []
+    };
+    var t, m;
+    for (t = 0; t <= 8; t++) {
+      r.temperaturas_C.push(Cells(4, 6 + t));
+      r.veredictos.push(String(Cells(3, 6 + t)));
+    }
+    for (m = 0; m <= 14; m++) {
+      var fila = [];
+      for (t = 0; t <= 8; t++) fila.push(Cells(5 + m, 6 + t));
+      r.bandas_Hz.push(tercios[1][m]);
+      r.modos.push(fila);
+    }
+    return r;
+  }
+
+  function nombreArchivo(ext) {
+    return "bonello_" + ultimas.largo.toFixed(3) + "x" + ultimas.ancho.toFixed(3) + "x" + ultimas.alto.toFixed(3) + "." + ext;
+  }
+
+  function lineaMedidas(r) {
+    return "Largo (L) " + conComa(r.recinto.largo_m, 3) + " m · Ancho (W) " + conComa(r.recinto.ancho_m, 3) +
+      " m · Alto (H) " + conComa(r.recinto.alto_m, 3) + " m";
+  }
+
+  function lineaTotales(r) {
+    return "Volumen (V) " + conMiles(r.recinto.volumen_m3, 3) + " m³ · Superficie total (S) " +
+      conMiles(r.recinto.superficie_total_m2, 3) + " m²";
+  }
+
+  function descargar(nombre, contenido, tipo) {
+    var blob = contenido instanceof Blob ? contenido : new Blob([contenido], { type: tipo });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  function exportarCsv() {
+    var r = juntarResultados();
+    var t, m, fila;
+    var lineas = [
+      "Largo (L);" + conComa(r.recinto.largo_m, 3) + ";m",
+      "Ancho (W);" + conComa(r.recinto.ancho_m, 3) + ";m",
+      "Alto (H);" + conComa(r.recinto.alto_m, 3) + ";m",
+      "Volumen (V);" + conComa(r.recinto.volumen_m3, 3) + ";m³",
+      "Superficie total (S);" + conComa(r.recinto.superficie_total_m2, 3) + ";m²",
+      ""
+    ];
+    fila = ["Banda (Hz)"];
+    for (t = 0; t <= 8; t++) fila.push(r.temperaturas_C[t] + " °C");
+    lineas.push(fila.join(";"));
+    lineas.push(["Veredicto"].concat(r.veredictos).join(";"));
+    for (m = 0; m <= 14; m++) {
+      fila = [rotuloBanda(r.bandas_Hz[m])];
+      for (t = 0; t <= 8; t++) fila.push(r.modos[m][t]);
+      lineas.push(fila.join(";"));
+    }
+    descargar(nombreArchivo("csv"), "﻿" + lineas.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+  }
+
+  function exportarJson() {
+    descargar(nombreArchivo("json"), JSON.stringify(juntarResultados(), null, 2), "application/json");
+  }
+
+  function exportarHtml() {
+    var r = juntarResultados();
+    var t, m;
+    var h = '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n' +
+      '<title>Extensión del criterio de Bonello - resultados</title>\n' +
+      '<style>\nbody{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#2c2416;background:#fdf8f3}\n' +
+      'table{border-collapse:collapse}\nth,td{border:1px solid #e0cfbc;padding:4px 10px;text-align:center}\n' +
+      'th{background:#f0e4d6;font-weight:normal}\n.si{color:#55704a}\n.no{color:#a64b3f}\n</style>\n' +
+      '</head>\n<body>\n<h1>Extensión del criterio de Bonello</h1>\n';
+    h += '<p>' + lineaMedidas(r) + '<br>' + lineaTotales(r) + '</p>\n<table>\n<tr><th>Hz \\ °C</th>';
+    for (t = 0; t <= 8; t++) h += '<th>' + r.temperaturas_C[t] + ' °C</th>';
+    h += '</tr>\n<tr><th>Veredicto</th>';
+    for (t = 0; t <= 8; t++) {
+      h += '<td class="' + (r.veredictos[t].indexOf("Cumple") == 0 ? "si" : "no") + '">' + r.veredictos[t] + '</td>';
+    }
+    h += '</tr>\n';
+    for (m = 0; m <= 14; m++) {
+      h += '<tr><th>' + rotuloBanda(r.bandas_Hz[m]) + ' Hz</th>';
+      for (t = 0; t <= 8; t++) h += '<td>' + r.modos[m][t] + '</td>';
+      h += '</tr>\n';
+    }
+    h += '</table>\n<p>Indio Gauvron</p>\n</body>\n</html>\n';
+    descargar(nombreArchivo("html"), h, "text/html;charset=utf-8");
+  }
+
+  function dibujarLienzo() {
+    var r = juntarResultados();
+    var colBanda = 90, col = 86, fila = 28, margen = 20, arriba = 96;
+    var ancho = margen * 2 + colBanda + 9 * col;
+    var alto = arriba + 17 * fila + 44;
+    var lienzo = document.createElement("canvas");
+    lienzo.width = ancho * 2;
+    lienzo.height = alto * 2;
+    var ctx = lienzo.getContext("2d");
+    if (!ctx) return null;
+    ctx.scale(2, 2);
+    ctx.fillStyle = "#fdf8f3";
+    ctx.fillRect(0, 0, ancho, alto);
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#2c2416";
+    ctx.font = "bold 18px Arial";
+    ctx.fillText("Extensión del criterio de Bonello", margen, 26);
+    ctx.font = "13px Arial";
+    ctx.fillStyle = "#5a4a38";
+    ctx.fillText(lineaMedidas(r), margen, 54);
+    ctx.fillText(lineaTotales(r), margen, 74);
+
+    function celda(x, y, w, texto, fondo, color) {
+      ctx.fillStyle = fondo;
+      ctx.fillRect(x, y, w, fila);
+      ctx.strokeStyle = "#e0cfbc";
+      ctx.strokeRect(x + 0.5, y + 0.5, w, fila);
+      ctx.fillStyle = color;
+      ctx.font = "13px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(texto, x + w / 2, y + fila / 2 + 1);
+    }
+
+    var t, m;
+    var y = arriba;
+    celda(margen, y, colBanda, "Hz \\ °C", "#fdf8f3", "#a67b5b");
+    for (t = 0; t <= 8; t++) celda(margen + colBanda + t * col, y, col, r.temperaturas_C[t] + " °C", "#f0e4d6", "#2c2416");
+    y += fila;
+    celda(margen, y, colBanda, "Veredicto", "#f0e4d6", "#2c2416");
+    for (t = 0; t <= 8; t++) {
+      var ok = r.veredictos[t].indexOf("Cumple") == 0;
+      celda(margen + colBanda + t * col, y, col, r.veredictos[t], "#fdf8f3", ok ? "#55704a" : "#a64b3f");
+    }
+    for (m = 0; m <= 14; m++) {
+      y += fila;
+      celda(margen, y, colBanda, rotuloBanda(r.bandas_Hz[m]) + " Hz", "#f0e4d6", "#2c2416");
+      for (t = 0; t <= 8; t++) celda(margen + colBanda + t * col, y, col, String(r.modos[m][t]), "#fdf8f3", "#2c2416");
+    }
+    ctx.textAlign = "left";
+    ctx.font = "12px Arial";
+    ctx.fillStyle = "#7a5f3c";
+    ctx.fillText("Indio Gauvron", margen, y + fila + 22);
+    return lienzo;
+  }
+
+  function exportarPng() {
+    var lienzo = dibujarLienzo();
+    if (!lienzo) return;
+    lienzo.toBlob(function (b) { descargar(nombreArchivo("png"), b, "image/png"); }, "image/png");
+  }
+
+  function exportarPdf() {
+    var lienzo = dibujarLienzo();
+    if (!lienzo) return;
+    var datos = atob(lienzo.toDataURL("image/jpeg", 0.92).split(",")[1]);
+    var jpg = new Uint8Array(datos.length);
+    for (var i = 0; i < datos.length; i++) jpg[i] = datos.charCodeAt(i);
+
+    // A4 apaisada, en puntos
+    var anchoHoja = 842, altoHoja = 595, margen = 36;
+    var escala = Math.min((anchoHoja - 2 * margen) / lienzo.width, (altoHoja - 2 * margen) / lienzo.height);
+    var w = lienzo.width * escala, h = lienzo.height * escala;
+    var x = (anchoHoja - w) / 2, y = altoHoja - margen - h;
+    var dibujo = "q " + w.toFixed(2) + " 0 0 " + h.toFixed(2) + " " + x.toFixed(2) + " " + y.toFixed(2) + " cm /Im0 Do Q";
+
+    var partes = [], largo = 0, posiciones = [];
+    function poner(p) { partes.push(p); largo += p.length; }
+    function objeto(n, texto) { posiciones[n] = largo; poner(n + " 0 obj\n" + texto + "\nendobj\n"); }
+
+    poner("%PDF-1.4\n");
+    objeto(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    objeto(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    objeto(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + anchoHoja + " " + altoHoja + "] " +
+      "/Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>");
+    objeto(4, "<< /Length " + dibujo.length + " >>\nstream\n" + dibujo + "\nendstream");
+    posiciones[5] = largo;
+    poner("5 0 obj\n<< /Type /XObject /Subtype /Image /Width " + lienzo.width + " /Height " + lienzo.height +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n");
+    poner(jpg);
+    poner("\nendstream\nendobj\n");
+
+    var inicioXref = largo;
+    var xref = "xref\n0 6\n0000000000 65535 f \n";
+    for (var n = 1; n <= 5; n++) xref += ("000000000" + posiciones[n]).slice(-10) + " 00000 n \n";
+    poner(xref + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + inicioXref + "\n%%EOF\n");
+    descargar(nombreArchivo("pdf"), new Blob(partes, { type: "application/pdf" }), "application/pdf");
+  }
+
+  /* pestañas */
 
   function activarPestana(cual) {
     var calculo = cual == "calculo";
-    $("pestanaCalculo").setAttribute("aria-selected", calculo ? "true" : "false");
-    $("pestanaDocumentacion").setAttribute("aria-selected", calculo ? "false" : "true");
-    $("pestanaCalculo").setAttribute("tabindex", calculo ? "0" : "-1");
-    $("pestanaDocumentacion").setAttribute("tabindex", calculo ? "-1" : "0");
+    $("pestanaCalculo").className = calculo ? "pestana activa" : "pestana";
+    $("pestanaDocumentacion").className = calculo ? "pestana" : "pestana activa";
     $("panelCalculo").hidden = !calculo;
     $("panelDocumentacion").hidden = calculo;
-    if (calculo) {
-      ajustarLienzo();
-      if (visor.ctx) {
-        dibujarRecinto();
-      }
-    }
   }
 
-  function teclaEnPestanas(ev) {
-    if (ev.key != "ArrowRight" && ev.key != "ArrowLeft") {
-      return;
-    }
-    ev.preventDefault();
-    var vaADoc = $("pestanaCalculo").getAttribute("aria-selected") == "true";
-    activarPestana(vaADoc ? "documentacion" : "calculo");
-    $(vaADoc ? "pestanaDocumentacion" : "pestanaCalculo").focus();
-  }
+  $("exportarHtml").addEventListener("click", exportarHtml);
+  $("exportarPng").addEventListener("click", exportarPng);
+  $("exportarPdf").addEventListener("click", exportarPdf);
+  $("exportarJson").addEventListener("click", exportarJson);
+  $("exportarCsv").addEventListener("click", exportarCsv);
 
   $("pestanaCalculo").addEventListener("click", function () { activarPestana("calculo"); });
   $("pestanaDocumentacion").addEventListener("click", function () { activarPestana("documentacion"); });
-  $("pestanaCalculo").addEventListener("keydown", teclaEnPestanas);
-  $("pestanaDocumentacion").addEventListener("keydown", teclaEnPestanas);
 
   for (var c = 0; c < campos.length; c++) {
     $(campos[c].campo).addEventListener("input", recalcular);
   }
-  prepararVisor();
   recalcular();
 })();
 </script>
+
 </body>
 </html>
